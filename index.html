@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Saudi Aramco Stock Forecasting – BI Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Embedded CSS -->
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background: #0b3c5d;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      padding: 20px;
+      margin: 15px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0b3c5d;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0b3c5d;
+      color: white;
+    }
+  </style>
+
+  <!-- Plotly CDN -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>Saudi Aramco Stock Market Analysis & LSTM Forecasting</h1>
+  <p>Business Intelligence Dashboard – Financial Performance & Trends</p>
+</header>
+
+<section>
+  <h2>Business Question</h2>
+  <p>
+    Can historical stock price data be used to forecast future price trends of Saudi Aramco
+    and support long-term investment and strategic decision-making?
+  </p>
+</section>
+
+<section>
+  <h2>Dataset Overview</h2>
+  <ul>
+    <li>Company: Saudi Aramco</li>
+    <li>Data Source: Yahoo Finance</li>
+    <li>Time Period: 2019 – Present</li>
+    <li>Key Metric: Daily Closing Stock Price</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Stock Price Trend</h2>
+  <div id="priceTrend"></div>
+</section>
+
+<section class="grid">
+  <div>
+    <h2>Moving Average (50-Day)</h2>
+    <div id="ma50"></div>
+  </div>
+  <div>
+    <h2>Moving Average (200-Day)</h2>
+    <div id="ma200"></div>
+  </div>
+</section>
+
+<section>
+  <h2>LSTM Prediction: Actual vs Forecasted Prices</h2>
+  <div id="prediction"></div>
+</section>
+
+<section>
+  <h2>Key Insights & Recommendations</h2>
+  <ul>
+    <li>LSTM effectively captures long-term price trends.</li>
+    <li>Short-term volatility is difficult to predict accurately.</li>
+    <li>Forecasts are more suitable for strategic planning than daily trading.</li>
+  </ul>
+  <p>
+    <strong>Recommendation:</strong> Saudi Aramco should use predictive analytics alongside
+    macroeconomic indicators such as oil prices and geopolitical factors when making
+    long-term investment decisions.
+  </p>
+</section>
+
+<section>
+  <h2>Limitations</h2>
+  <ul>
+    <li>Model relies only on historical stock prices</li>
+    <li>Does not account for sudden market shocks</li>
+    <li>External economic factors are not included</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Business Intelligence Project | MSc Business Analytics</p>
+</footer>
+
+<!-- Embedded JavaScript -->
+<script>
+  // Sample embedded data (replace with real outputs if needed)
+  const dates = Array.from({length: 100}, (_, i) => i);
+  const prices = dates.map(x => 30 + Math.sin(x/10) + Math.random());
+  const ma50 = prices.map((x, i) => x - 0.5);
+  const ma200 = prices.map((x, i) => x - 1);
+  const predicted = prices.map(x => x + (Math.random() - 0.5));
+
+  Plotly.newPlot('priceTrend', [{ x: dates, y: prices, type: 'scatter', name: 'Close Price' }]);
+  Plotly.newPlot('ma50', [{ x: dates, y: ma50, type: 'scatter', name: 'MA50' }]);
+  Plotly.newPlot('ma200', [{ x: dates, y: ma200, type: 'scatter', name: 'MA200' }]);
+  Plotly.newPlot('prediction', [
+    { x: dates, y: prices, type: 'scatter', name: 'Actual' },
+    { x: dates, y: predicted, type: 'scatter', name: 'Predicted' }
+  ]);
+</script>
+
+</body>
+</html>
